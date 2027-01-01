@@ -66,8 +66,8 @@ dialog{color:var(--ink);width:min(760px,96vw);max-width:none;max-height:94dvh;pa
 .boat img{mix-blend-mode:multiply}.cover h1{color:#172633}
 #searchbox,#options select,#batchSwitch button,input,textarea,select,.zoom,.tip,.seg,.legend{background-color:#fcfbf8;color:#334957;border-color:#c3d2d9}
 .person:hover,.person.picked,.table tr:hover td{background:#e5eff4}
-.surface{background:#c9e6f5}.surface.network{background:#e0f0fa}
-.maplabel{stroke:#fff3ef;fill:#233849}.mapfr{fill:#41576d}
+.surface{background:#b7d8db}.surface.network{background:#e0f0fa}
+.maplabel{stroke:#f9f5eb;fill:#233849}.mapfr{fill:#41576d}
 .legend{background:#fafaf6ed}.sourcebar{background:#edf6f9d9}
 .scroll,.table td{background:#f3f6f6}.table th{background:#e4edf1}
 .table tbody tr:nth-child(even) td{background:#f8f8f4}.table tbody tr:hover td{background:#e5eef3}
@@ -245,22 +245,22 @@ function drawMap(){
  let path='',borders='';
  for(let [id,polys] of Object.entries(land)){
   const d=polys.map(poly=>'M'+poly.map(([x,y])=>`${X(x)} ${Y(y)}`).join('L')+'Z').join('');
-  path+=`<path d="${d}" fill="#fae9e7"/>`;borders+=`<path d="${d}"/>`
+  path+=`<path d="${d}" fill="#f3eddf"/>`;borders+=`<path d="${d}"/>`
  }
- let o=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="欧洲人物活动地点地图"><defs><pattern id="sea" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v7" stroke="#4584ac" stroke-opacity=".1" stroke-width="1.1"/></pattern><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#b78079" opacity=".21"/></pattern><g id="landmass">${path}</g></defs><rect width="100%" height="100%" fill="#c9e6f5"/><rect width="100%" height="100%" fill="url(#sea)"/><use href="#landmass" stroke="#9ac7df" stroke-width="10" opacity=".48"/><use href="#landmass" stroke="#e1f3fa" stroke-width="6"/><use href="#landmass" stroke="#92adbf" stroke-width="1.8"/><g stroke-width="1" fill="url(#paper)" stroke="#b59096" stroke-dasharray="3 2">${borders}</g>`;
+ let o=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="欧洲人物活动地点地图"><defs><pattern id="sea" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v7" stroke="#407987" stroke-opacity=".1" stroke-width="1.1"/></pattern><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#b59876" opacity=".21"/></pattern><g id="landmass">${path}</g></defs><rect width="100%" height="100%" fill="#b7d8db"/><rect width="100%" height="100%" fill="url(#sea)"/><use href="#landmass" stroke="#88b9bf" stroke-width="10" opacity=".48"/><use href="#landmass" stroke="#dcf0ee" stroke-width="6"/><use href="#landmass" stroke="#799da6" stroke-width="1.8"/><g stroke-width="1" fill="url(#paper)" stroke="#a69983" stroke-dasharray="3 2">${borders}</g>`;
  let st=s>130?1:s>54?2:s>17?5:10;
  for(let x=-50;x<=75;x+=st)if(X(x)>0&&X(x)<w)o+=`<path d="M${X(x)} 0v${h}" stroke="#597f9c" opacity=".12"/><text x="${X(x)+4}" y="16" font-family="Georgia" fill="#47718d" font-size="11">${Math.abs(x)}°${x<0?'W':'E'}</text>`;
  for(let y=20;y<=80;y+=st)if(Y(y)>0&&Y(y)<h)o+=`<path d="M0 ${Y(y)}h${w}" stroke="#597f9c" opacity=".12"/><text x="6" y="${Y(y)-4}" font-family="Georgia" fill="#47718d" font-size="11">${y}°N</text>`;
  const toPath=list=>'M'+list.map(([x,y])=>[X(x),Y(y)].join(' ')).join(' L');
  if(fr&&z<4){
  const rivers=[[[.08,49.45],[.64,49.43],[1.08,49.44],[1.28,49.27],[1.54,49.1],[1.72,48.99],[2.14,48.92],[2.35,48.856],[2.43,48.74],[2.48,48.54],[2.66,48.55],[2.81,48.39],[3.19,48.38],[3.48,48.49],[3.8,48.55],[4.07,48.3]], [[-2.18,47.27],[-1.54,47.22],[-.9,47.36],[-.5,47.41],[.1,47.19],[.69,47.39],[1.34,47.586],[1.9,47.9],[2.3,47.8],[2.75,47.65],[2.91,47.26],[3.16,46.98],[3.56,46.65],[4.1,46.42],[4.04,46.03],[4.16,45.71],[4.24,45.39]],[[6.14,46.2],[5.82,46.12],[5.83,45.79],[5.43,45.72],[5.26,45.84],[4.84,45.76],[4.85,45.52],[4.75,45.18],[4.89,44.93],[4.7,44.55],[4.63,44.27],[4.81,43.94],[4.61,43.68],[4.78,43.4]],[[4.84,45.76],[4.76,46.3],[4.85,46.78],[5.15,47.03],[5.36,47.23],[5.52,47.46],[5.84,47.62]]];
- o+=rivers.map(r=>`<path d="${toPath(r)}" stroke="#90b8d0" stroke-width="1.4" fill="none" stroke-linejoin="round"/>`).join('')
+ o+=rivers.map(r=>`<path d="${toPath(r)}" stroke="#77a7bc" stroke-width="1.4" fill="none" stroke-linejoin="round"/>`).join('')
  }
  const texts=fr?[[1.52,45.68,'FRANCE'],[9.85,49.48,'ALLEMAGNE'],[8.25,46.61,'SUISSE'],[-1.8,41.98,'ESPAGNE'],[10,44.2,'ITALIE'],[-3.65,50.25,'La Manche'],[-5.27,45.15,'GOLFE DE GASCOGNE'],[6.1,42.25,'Méditerranée']]:[[18,52,'POLOGNE'],[28,48,'UKRAINE'],[8,50.98,'ALLEMAGNE'],[1,40.7,'ESPAGNE'],[24.8,45.8,'ROUMANIE'],[17.7,58.8,'SUÈDE']];
  for(let [x,y,t] of texts){if(X(x)<-10||X(x)>w+10||Y(y)<10||Y(y)>h-10)continue;let fs=t==='FRANCE'?Math.min(36,Math.max(18,s*.68)):t==='GOLFE DE GASCOGNE'?Math.max(9,Math.min(13,s*.25)):small?10:13;
  const halfLabel=t.length*fs*(t==='FRANCE'?.51:.41);
  if(X(x)<halfLabel+6||X(x)>w-halfLabel-6||Y(y)<fs+16||(small&&t!=='FRANCE'&&s<25))continue;
- o+=`<text x="${X(x)}" y="${Y(y)}" class="mapbig" style="font-size:${fs}px;letter-spacing:${t==='FRANCE'?'.27em':'.12em'};fill:${['Méditerranée','GOLFE DE GASCOGNE','La Manche'].includes(t)?'#436e8c':'#a1757d'}" text-anchor="middle" opacity=".64">${t}</text>`}
+ o+=`<text x="${X(x)}" y="${Y(y)}" class="mapbig" style="font-size:${fs}px;letter-spacing:${t==='FRANCE'?'.27em':'.12em'};fill:${['Méditerranée','GOLFE DE GASCOGNE','La Manche'].includes(t)?'#396575':'#877961'}" text-anchor="middle" opacity=".64">${t}</text>`}
  if(!small)o+=`<g transform="translate(${w-44},59)" fill="#355f79" font-family="Georgia" font-size="14"><text y="-26" text-anchor="middle">N</text><circle r="16" fill="none" stroke="#698ca4"/><path d="M0 -23L6 0 0 23 -6 0Z M-21 0L0 -4 21 0 0 4Z"/><path fill="#faf7eb" d="M0 -21L5 0H0ZM0 20L-5 0H0Z"/></g>`;
  const locs=Object.entries(data).map(([k,n])=>{let [label,x,y]=db.cities[k];return {k,n,label,x:X(x),y:Y(y),r:(focus?7:Math.min(17,4.5+2.65*Math.sqrt(n)))*(small?.87:1)}}).filter(a=>a.x>=a.r+2&&a.x<=w-a.r-2&&a.y>=a.r+2&&a.y<=h-a.r-2).sort((a,b)=>b.n-a.n);
  let boxes=[],pins=[],labels=[];
@@ -279,11 +279,11 @@ function drawMap(){
  if(bx<3||bx+bw>w-3||by<1||by+bh>h-10||boxes.some(b=>hit([bx,by,bw,bh],b,1)))continue;
  rect=[bx,by,bw,bh];break}
  if(rect){boxes.push(rect);labels.push(`<g class="node" data-city="${attr(k)}" aria-hidden="true"><text class="maplabel" text-anchor="middle" x="${rect[0]+bw/2}" y="${rect[1]+14}" style="font-size:${nameSize}px;${red?'fill:#b8301f':''}">${esc(k)}${big?`<tspan class="mapfr" x="${rect[0]+bw/2}" dy="16">${esc(label)}</tspan>`:''}</text></g>`)}
- let color=red?'#b24c52':'#326b8b';
+ let color=red?'#b24c52':'#245678';
  pins.push(`<g class="node" data-city="${attr(k)}" role="button" tabindex="0" aria-label="${attr(k)}，${n}人" transform="translate(${x} ${y})"><title>${esc(k)} · ${esc(label)} · ${n} 人</title><circle r="${r+4}" opacity=".09" fill="${color}"/><circle class="pin" r="${r}" fill="${color}" stroke="#ffffff" stroke-width="2"/>${n>=2&&!focus?`<text fill="#fff" text-anchor="middle" dy=".35em" font-size="${n>8?14:12}" font-weight="600">${n}</text>`:'<circle r="2.3" fill="#fff"/>'}</g>`)
  }
  svgEl.innerHTML=o+labels.join('')+pins.join('')+'</svg>';
- $('#key').innerHTML=`<div class="legend"><div class="row"><span class="markerkey"><i class="dot" style="background:#326b8b"></i> 1 人</span><span class="markerkey"><i class="dot" style="background:#326b8b;width:16px;height:16px"></i> 多人</span><span class="markerkey"><i class="dot" style="background:#b24c52"></i> 当前选择</span></div><small>${locs.length?'选取地点查看人物，数字按人去重':'当前范围没有匹配地点，可切换欧洲或复位'}</small></div>`
+ $('#key').innerHTML=`<div class="legend"><div class="row"><span class="markerkey"><i class="dot" style="background:#245678"></i> 1 人</span><span class="markerkey"><i class="dot" style="background:#245678;width:16px;height:16px"></i> 多人</span><span class="markerkey"><i class="dot" style="background:#b24c52"></i> 当前选择</span></div><small>${locs.length?'选取地点查看人物，数字按人去重':'当前范围没有匹配地点，可切换欧洲或复位'}</small></div>`
 }
 
 
