@@ -48,6 +48,7 @@ nav{font-size:14px;gap:3vw}.brand{gap:7px}.dots{gap:3px}.dots i{width:6px;height
 .intro{padding:18px var(--pad) 0;width:100%}h1{font-size:clamp(40px,11.4vw,64px)}.field{margin:.42em 0 .75em}.statement{max-width:52ch}
 .grid,.bio{grid-template-columns:1fr;gap:22px}.grid{margin-top:23px}.project{flex-direction:row;align-items:center;gap:15px}.info{padding:10px 0 2px}h3{font-size:clamp(17px,4.6vw,23px)}#projects,.bio{padding-bottom:40px}.bio{display:block;padding:28px 0 35px}.bio h2{margin-bottom:24px}.bio h2 span{margin-left:9px;font-size:14px}.bio>div{margin-top:20px;padding-top:12px}.bio h3{margin-bottom:7px;font-size:14px}.bio p{font-size:17px;line-height:1.44}footer{font-size:13px}}
 @media(max-width:375px){nav{font-size:13px;gap:9px}.dots{display:none}canvas{width:44px}}
+.atlas{position:relative}.atlas h3 a:after{position:absolute;content:"";inset:0}.atlas small{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px}.editions{display:inline-flex;align-items:center;gap:10px;position:relative;color:#2e5975}.editions a{padding:.3em 0;margin:-.3em 0;text-underline-offset:3px}.editions a:hover{text-decoration:underline}.editions a+a:before{content:"";border-left:1px solid #b4c3cd;padding-left:10px}
 </style></head>
 <body>
 <header><nav><a class="brand" href="./"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Jingjing Dong</a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/CodieD916">GitHub ↗</a></nav></header>
@@ -58,7 +59,7 @@ nav{font-size:14px;gap:3vw}.brand{gap:7px}.dots{gap:3px}.dots i{width:6px;height
 </section>
 <section id="projects"><h2>Selected projects</h2>
 <div class="grid">
-<a class="project" href="chinese-students-france/"><canvas aria-hidden="true" width="300" height="300"></canvas><div class="info"><h3>Chinese Students in France<span aria-hidden="true">↗</span></h3><small>Digital History</small></div></a>
+<div class="project atlas"><canvas aria-hidden="true" width="300" height="300"></canvas><div class="info"><h3><a href="chinese-students-france/">Chinese Students in France</a><span aria-hidden="true">↗</span></h3><small>Digital History <span class="editions"><a href="chinese-students-france/" lang="zh-Hans">中文</a><a href="chinese-students-france/en.html" lang="en">English</a></span></small></div></div>
 <a class="project" href="student-aid/"><canvas aria-hidden="true" width="300" height="300"></canvas><div class="info"><h3>Who Stayed on the List?<span aria-hidden="true">↗</span></h3><small>Research note · 1932–1935</small></div></a>
 <a class="project" href="https://msc-it-cat-memories.onrender.com/" title="The app may take a minute to open."><canvas aria-hidden="true" width="300" height="300"></canvas><div class="info"><h3>Cat Memories<span aria-hidden="true">↗</span></h3><small>MSc Project · Web Application</small></div></a>
 </div></section>
@@ -77,7 +78,7 @@ document.querySelectorAll('canvas').forEach((el,i)=>{
 });
 </script>
 <section class="bio" id="about"><h2>About me <span lang="zh">董晶晶</span></h2>
-<div style="--dot:#b490e8"><h3>Background</h3><p>I studied modern Chinese history and information technology.</p></div>
+<div style="--dot:#b490e8"><h3>Background</h3><p>Master’s in Modern Chinese History<br>MSc in Information Technology</p></div>
 <div style="--dot:#ffb457"><h3>Research interests</h3><p>My research interests include digital humanities, migration history, transnational education and educational inequality.</p></div>
 <div style="--dot:#46bda3"><h3>Methods</h3><p>I combine archival research with computational methods to reconstruct individual lives and trace connections across borders.</p></div>
 </section></main><footer>Jingjing Dong · 董晶晶<a href="./#projects">All projects ↗</a></footer></body></html>
