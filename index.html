@@ -30,8 +30,14 @@ canvas{width:min(6.55vw,114px);height:auto;flex:none;transition:transform .45s}
 h3{display:flex;justify-content:space-between;align-items:center;gap:.35em;font-size:clamp(17px,1.68vw,30px);line-height:1.22;letter-spacing:-.043em}
 h3 span{font-size:.86em}
 small{display:block;font-size:clamp(14px,1.22vw,20px);letter-spacing:-.015em;margin-top:.4em;color:#404044}
-.bio{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:3vw;padding-top:4vw}
-.bio span{font-size:.5em;letter-spacing:.04em;color:#555}.bio p{max-width:65ch}.bio p+p{margin-top:1em}
+.bio{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:2.8vw 3.2vw;padding:3.6vw 0 4.3vw}
+.bio h2{grid-column:1/-1}
+.bio h2 span{display:inline-block;margin-left:11px;letter-spacing:.15em;color:#626268;font-size:17px}
+.bio>div{border-top:1px solid #cdcdcf;padding-top:16px}
+.bio h3{justify-content:flex-start;gap:10px;font-size:15px;letter-spacing:.01em;line-height:1.48;margin-bottom:20px}
+.bio h3:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot)}
+.bio p{font-size:clamp(18px,1.64vw,26px);line-height:1.34;letter-spacing:-.025em;color:#151515;text-wrap:pretty}
+@media(min-width:721px) and (max-width:960px){.bio{column-gap:2vw}}
 footer{border-top:1px solid var(--line);border-bottom:none;justify-content:space-between;font-size:.84em}
 a:hover{color:#414da0}
 @media(prefers-reduced-motion:no-preference){.project:hover canvas{transform:rotate(12deg) scale(1.06)}}
@@ -40,7 +46,7 @@ a:hover{color:#414da0}
 nav{font-size:14px;gap:3vw}.brand{gap:7px}.dots{gap:3px}.dots i{width:6px;height:6px}
 .hero{display:flex;flex-direction:column;padding:6px 0 30px}.hero img{width:100%;height:58vw;object-fit:cover}
 .intro{padding:18px var(--pad) 0;width:100%}h1{font-size:clamp(40px,11.4vw,64px)}.field{margin:.42em 0 .75em}.statement{max-width:52ch}
-.grid,.bio{grid-template-columns:1fr;gap:22px}.grid{margin-top:23px}.project{flex-direction:row;align-items:center;gap:15px}.info{padding:10px 0 2px}h3{font-size:clamp(17px,4.6vw,23px)}#projects,.bio{padding-bottom:40px}.bio{padding-top:32px}footer{font-size:13px}}
+.grid,.bio{grid-template-columns:1fr;gap:22px}.grid{margin-top:23px}.project{flex-direction:row;align-items:center;gap:15px}.info{padding:10px 0 2px}h3{font-size:clamp(17px,4.6vw,23px)}#projects,.bio{padding-bottom:40px}.bio{display:block;padding:28px 0 35px}.bio h2{margin-bottom:24px}.bio h2 span{margin-left:9px;font-size:14px}.bio>div{margin-top:20px;padding-top:12px}.bio h3{margin-bottom:7px;font-size:14px}.bio p{font-size:17px;line-height:1.44}footer{font-size:13px}}
 @media(max-width:375px){nav{font-size:13px;gap:9px}.dots{display:none}canvas{width:44px}}
 </style></head>
 <body>
@@ -70,4 +76,8 @@ document.querySelectorAll('canvas').forEach((el,i)=>{
  }
 });
 </script>
-<section class="bio" id="about"><h2>About me <span lang="zh">董晶晶</span></h2><div><p>I studied modern Chinese history and information technology.</p><p>My research interests include digital humanities, migration history, transnational education and educational inequality.</p><p>I combine archival research with computational methods to reconstruct individual lives and trace connections across borders.</p></div></section></main><footer>Jingjing Dong · 董晶晶<a href="./#projects">All projects ↗</a></footer></body></html>
+<section class="bio" id="about"><h2>About me <span lang="zh">董晶晶</span></h2>
+<div style="--dot:#b490e8"><h3>Background</h3><p>I studied modern Chinese history and information technology.</p></div>
+<div style="--dot:#ffb457"><h3>Research interests</h3><p>My research interests include digital humanities, migration history, transnational education and educational inequality.</p></div>
+<div style="--dot:#46bda3"><h3>Methods</h3><p>I combine archival research with computational methods to reconstruct individual lives and trace connections across borders.</p></div>
+</section></main><footer>Jingjing Dong · 董晶晶<a href="./#projects">All projects ↗</a></footer></body></html>
